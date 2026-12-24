@@ -1,0 +1,50 @@
+[data-testid="stHeader"] {display:none}
+.stMainBlockContainer {max-width:940px;padding:clamp(24px,8vh,92px) 18px 48px}
+.st-key-scout {
+  --ink:#192f2b; --green:#117957; --mint:#e4f2e9;
+  background:white;border:1px solid #d3e4d9;border-radius:18px;
+  overflow:hidden;gap:0;color:var(--ink);
+}
+.st-key-scout > div:has(> [data-testid="stHtml"]) {margin:0}
+.brand {display:flex;align-items:center;justify-content:space-between;
+  background:#122d27;color:white;padding:19px 24px;font-size:18px}
+.brand strong:before {content:"";display:inline-block;width:10px;height:10px;
+  background:#c2f285;border-radius:50%;margin-right:11px}
+.brand span {color:#c2f285;font-size:14px}
+.scout-nav {display:grid;grid-template-columns:repeat(4,1fr);background:var(--mint)}
+.scout-nav a,.action {text-decoration:none!important}
+.scout-nav a {color:#516f65!important;font-size:15px;padding:14px 0 14px 22px}
+.scout-nav a[aria-current="page"] {color:var(--green)!important;font-weight:700}
+.scout-nav a:hover {background:#d4eadc}
+.st-key-content {padding:20px 26px 36px}
+.st-key-content h1 {font-size:25px;line-height:1.3;padding:0 0 6px;color:var(--ink)}
+.action {display:flex;gap:18px;align-items:center;padding:15px 8px;
+  color:var(--ink)!important;border-bottom:2px solid #e4eee7;font-size:19px}
+.action:hover {background:#f5faf6}
+.action small,.result small {display:block;font-size:16px;color:#516f65;line-height:1.5}
+.badge {display:grid;place-items:center;background:var(--mint);border-radius:50%;
+  width:56px;height:56px;flex:none;color:var(--green)}
+.badge svg {width:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.arrow {margin-left:auto;color:var(--green);font-weight:bold}
+.st-key-content [data-testid="stNumberInputContainer"] {background:white;border:1px solid #c8dfd0}
+.st-key-content [data-testid="stFormSubmitButton"] button {background:#117957;color:white;min-height:48px;border:0}
+.st-key-content [data-testid="stFormSubmitButton"] button:hover {background:#09593e}
+.results {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result {background:var(--mint);border-radius:10px;padding:18px}
+.result b {display:block;font-size:14px;color:#09684a}
+.result strong {display:block;font-size:clamp(21px,3vw,34px);margin:4px 0}
+@media(max-width:600px){
+ .stMainBlockContainer {padding:14px 8px}
+ .brand {padding:16px 10px;font-size:14px}
+ .brand span {font-size:11px}
+ .scout-nav a {padding:12px 0;text-align:center;font-size:12px}
+ .st-key-content {padding:16px 12px 24px}
+ .st-key-content h1 {font-size:21px}
+ .action {font-size:16px;gap:9px;padding:14px 0}
+ .action small,.result small {font-size:13px}
+ .badge {width:38px;height:38px}
+ .badge svg {width:22px}
+ .result {padding:10px}
+ .result b {font-size:11px}
+ .results {gap:8px}
+}
