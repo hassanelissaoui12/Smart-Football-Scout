@@ -24,7 +24,7 @@
 .action small,.result small {display:block;font-size:16px;color:#516f65;line-height:1.5}
 .badge {display:grid;place-items:center;background:var(--mint);border-radius:50%;
   width:56px;height:56px;flex:none;color:var(--green)}
-.badge svg {width:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.badge img {display:block;width:30px;height:30px}
 .arrow {margin-left:auto;color:var(--green);font-weight:bold}
 .st-key-content [data-testid="stNumberInputContainer"] {background:white;border:1px solid #c8dfd0}
 .st-key-content [data-testid="stFormSubmitButton"] button {background:#117957;color:white;min-height:48px;border:0}
@@ -43,7 +43,7 @@
  .action {font-size:16px;gap:9px;padding:14px 0}
  .action small,.result small {font-size:13px}
  .badge {width:38px;height:38px}
- .badge svg {width:22px}
+ .badge img {width:22px;height:22px}
  .result {padding:10px}
  .result b {font-size:11px}
  .results {gap:8px}
