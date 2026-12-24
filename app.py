@@ -28,17 +28,10 @@ def home():
     st.html(f"<h1>Que souhaitez-vous faire ?</h1>{rows}")
 
 
-def pending():
-    st.title(current.title)
-    st.info("Ce module est en attente d’intégration.")
-    st.page_link(pages[-1], label="Évaluer un nouveau joueur →")
-
-
 pages = [st.Page(home, title="Accueil", default=True)]
 for route, _, _, _ in ACTIONS:
     file = ROOT / "pages" / f"{route}.py"
-    ready = file.is_file() and file.read_text(encoding="utf-8-sig").strip()
-    pages.append(st.Page(file if ready else pending, url_path=route,
+    pages.append(st.Page(file, url_path=route,
                          title="Évaluation" if route == "Evaluation" else route))
 
 current = st.navigation(pages, position="hidden")

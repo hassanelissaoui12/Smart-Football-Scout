@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 from player_search import search_players
 
-st.title("🔎 Rechercher un joueur")
+st.html("<h1>Rechercher un joueur</h1>")
 
 # Chargement du dataset
 data_path = (
@@ -20,11 +20,12 @@ positions = {
     "Gardien": "GK",
     "Défenseur": "DEF",
     "Milieu": "MID",
-    "Attaquant": "ATT"
+    "Attaquant": "ATT",
+    "Polyvalent": "MULTI"
 }
 
 # Formulaire de recherche
-with st.form("search_form"):
+with st.form("search_form", border=False):
 
     st.subheader("Critères de recrutement")
 
@@ -41,7 +42,7 @@ with st.form("search_form"):
         )
 
         min_overall = st.slider(
-            "Overall minimum", 0, 100, 77
+            "Niveau général minimum", 0, 100, 77
         )
 
     with col2:
@@ -57,13 +58,13 @@ with st.form("search_form"):
             "Potentiel minimum", 0, 100, 77
         )
 
-    submitted = st.form_submit_button("Rechercher")
+    submitted = st.form_submit_button("Rechercher", type="primary", width="stretch")
 
 # Exécution de la recherche
 if submitted:
 
     results = search_players(
-        df,
+        df.loc[df.eur_value > 0],
         position=positions[position],
         min_age=min_age,
         max_age=max_age,
@@ -72,12 +73,16 @@ if submitted:
         min_potential=min_potential
     )
 
-    st.subheader(f"{len(results)} joueurs trouvés")
+    results = results.sort_values(["potential", "overall"], ascending=False)
+    st.subheader(f"{len(results)} joueurs trouvés" if len(results) != 1 else "1 joueur trouvé")
 
     if results.empty:
         st.warning("Aucun joueur ne correspond aux critères.")
 
     else:
+        results["eur_value"] /= 1_000_000
+        results["position_category"] = results["position_category"].map(
+            {code: label for label, code in positions.items()})
         st.dataframe(
             results[[
                 "name",
@@ -89,5 +94,12 @@ if submitted:
                 "potential",
                 "eur_value"
             ]],
-            hide_index=True
+            hide_index=True,
+            column_config={
+                "name": "Joueur", "age": "Âge", "club": "Club", "nationality": "Nationalité",
+                "position_category": "Poste", "overall": "Niveau", "potential": "Potentiel",
+                "eur_value": st.column_config.NumberColumn("Valeur", format="%.2f M€"),
+            }
         )
+
+st.caption("Tri par potentiel décroissant. Les joueurs sans valeur connue sont exclus.")

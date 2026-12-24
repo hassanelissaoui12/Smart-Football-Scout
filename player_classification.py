@@ -8,12 +8,12 @@ model_path = (
     / "position_classifier.joblib"
 )
 
-try:
+from sklearn import __version__ as sklearn_version
+
+if sklearn_version == "1.9.1":
     model = joblib.load(model_path)
-except TypeError as exc:
+else:
     # Older sklearn trees cannot be deserialized with sklearn 1.10.
-    if "__cinit__() takes exactly 4 positional arguments" not in str(exc):
-        raise
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.model_selection import train_test_split
 
