@@ -1,6 +1,6 @@
 # Smart Football Scout
 
-Application Streamlit en français pour explorer 1 000 joueurs de FIFA 18. Les valeurs sont celles du jeu et ne représentent pas les prix de transfert actuels.
+Application Streamlit pour explorer 1 000 joueurs de FIFA 18. Les valeurs sont celles du jeu et ne représentent pas les prix de transfert actuels.
 
 ## Lancer le projet
 
