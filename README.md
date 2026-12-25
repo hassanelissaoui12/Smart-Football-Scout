@@ -26,7 +26,7 @@ Le budget saisi en millions est converti en euros pour les filtres. Un joueur po
 
 ## Modèles et limites
 
-- **Classification** — Le fichier de Hassan a été exporté avec scikit-learn 1.9.1. Avec la version 1.10.0 du projet, le premier calcul réentraîne en mémoire sa forêt aléatoire avec les paramètres et le découpage de [classification.ipynb](notebooks/classification.ipynb).
+- **Classification** — Le fichier de Hassan a été exporté avec scikit-learn 1.9.1. Avec la version 1.10.0 du projet, le premier calcul réentraîne en mémoire le modèle Random Forest avec les paramètres et le découpage de [classification.ipynb](notebooks/classification.ipynb).
 - **Recommandation** — Les profils normalisés de [Mounir](README_Clustering.md) sont associés aux joueurs par ID. Après modification du jeu de données, recalculer les profils avant de relancer le serveur.
 - **Régression** — Le [modèle V3](notebooks/Mahjoub_Regression_V3.ipynb) utilise âge, niveau général, potentiel, finition et défense globale. Le tacle debout sert séparément à la classification. Les notes générales des joueurs d’apprentissage vont de 77 à 94. Les estimations en dehors de cet intervalle sont incertaines. Le même échantillon de test a servi aux comparaisons successives.
 
